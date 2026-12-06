@@ -1,25 +1,43 @@
 {
   "expo": {
-    "name": "MinIA-Mobile",
+    "name": "Min.Ia",
     "slug": "MinIA-Mobile",
-    "version": "1.0.0",
+    "version": "0.7.1",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "icon": "./assets/minia-icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0D1117",
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#05080F",
+        "foregroundImage": "./assets/minia-adaptive.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "resize"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/minia-favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/minia-logo.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#05080F"
+        }
+      ],
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Permitir que a Min.Ia grave sua voz."
+        }
+      ]
+    ]
   }
 }
