@@ -37,7 +37,8 @@
         {
           "microphonePermission": "Permitir que a Min.Ia grave sua voz."
         }
-      ]
+      ],
+      "expo-asset"
     ]
   }
 }
