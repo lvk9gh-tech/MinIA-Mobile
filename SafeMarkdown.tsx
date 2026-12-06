@@ -17,7 +17,7 @@ function inline(text: string) {
       ? <Text key={i} style={styles.inline}>{part.slice(1,-1)}</Text>
       : part);
 }
-export default function SafeMarkdown({ text, onCopy, allowSave = false }: { text: string; allowSave?:boolean; onCopy: (text: string) => void | Promise<void> }) {
+function SafeMarkdown({ text, onCopy, allowSave = false }: { text: string; allowSave?:boolean; onCopy: (text: string) => void | Promise<void> }) {
   const blocks = React.useMemo(() => {
     const lines = text.slice(0, 60000).split(/\r?\n/);
     const result: {kind: 'text' | 'code'; value: string; language:string; closed:boolean}[] = [];
@@ -38,3 +38,5 @@ export default function SafeMarkdown({ text, onCopy, allowSave = false }: { text
     })}</View>)}{text.length > 60000 && <Text style={styles.text}>Exibição limitada. Use Copiar resposta para obter o texto completo.</Text>}</View>;
 }
 const styles = StyleSheet.create({text:{color:'#E6EDF3',fontSize:15,lineHeight:22},heading:{fontWeight:'700',fontSize:19,marginTop:8},bold:{fontWeight:'700'},inline:{fontFamily:'monospace',color:'#8CE9B2',backgroundColor:'#0D1117'},code:{backgroundColor:'#0D1117',padding:10,borderRadius:8},copy:{color:'#8CE9B2',marginBottom:8},mono:{color:'#E6EDF3',fontFamily:'monospace'}});
+
+export default React.memo(SafeMarkdown);
